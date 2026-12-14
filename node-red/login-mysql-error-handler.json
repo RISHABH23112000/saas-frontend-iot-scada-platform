@@ -1,0 +1,39 @@
+[
+  {
+    "id": "react_api_login_mysql_catch",
+    "type": "catch",
+    "z": "tab_react_apis",
+    "name": "Catch login database errors",
+    "scope": [
+      "mysql_auth"
+    ],
+    "uncaught": false,
+    "x": 300,
+    "y": 540,
+    "wires": [
+      [
+        "react_api_login_mysql_error_response"
+      ]
+    ]
+  },
+  {
+    "id": "react_api_login_mysql_error_response",
+    "type": "function",
+    "z": "tab_react_apis",
+    "name": "Return login database unavailable",
+    "func": "node.warn(\"Login database query failed; check the MySQL node connection and database logs.\");\nmsg.statusCode = 503;\nmsg.headers = { \"Content-Type\": \"application/json\" };\nmsg.payload = { success: false, error: \"Login service is temporarily unavailable. Please try again later.\" };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 540,
+    "wires": [
+      [
+        "http_out_login"
+      ]
+    ]
+  }
+]

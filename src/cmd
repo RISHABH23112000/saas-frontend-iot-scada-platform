@@ -1,0 +1,10 @@
+cd /home/rdm/saas-frontend
+sudo docker build --no-cache -t saas-frontend .
+sudo docker rm -f saas-frontend
+sudo docker run -d \
+  --name saas-frontend \
+  --restart unless-stopped \
+  --network scada-net \
+  -p 3000:80 \
+  -e NODE_RED_API_INTERNAL_URL=http://node-red:1880 \
+  saas-frontend
